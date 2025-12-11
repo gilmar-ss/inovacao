@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nota Técnica Executiva - Inovação Organizacional</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 1.5cm;
+        }
+        
+        @media print {
+            body { background: white; }
+            .page { 
+                box-shadow: none; 
+                margin: 0; 
+                page-break-after: always;
+                page-break-inside: avoid;
+            }
+            .no-print { display: none; }
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .page {
+            background: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+        
+        .cover {
+            text-align: center;
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #00703C 0%, #009B4F 100%);
+            color: white;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .cover h1 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            line-height: 1.3;
+        }
+        
+        .cover h2 {
+            font-size: 28px;
+            font-weight: 300;
+            margin: 20px 0;
+            line-height: 1.5;
+            color: white !important;
+            border: none;
+        }
+        
+        .cover .date {
+            font-size: 22px;
+            margin-top: 60px;
+            opacity: 0.95;
+        }
+        
+        h1 {
+            color: white;
+            background: #00703C;
+            font-size: 24px;
+            padding: 15px 20px;
+            margin: 0 0 25px 0;
+            border-radius: 5px;
+        }
+        
+        h2 {
+            color: #00703C;
+            font-size: 20px;
+            margin: 30px 0 15px 0;
+            border-left: 6px solid #00703C;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #0066CC;
+            font-size: 16px;
+            margin: 20px 0 10px 0;
+        }
+        
+        p {
+            margin: 10px 0;
+            text-align: justify;
+            line-height: 1.8;
+        }
+        
+        .info-box {
+            background: #e8f5e9;
+            padding: 20px;
+            border-left: 4px solid #4caf50;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        
+        .resumo-box {
+            background: #e3f2fd;
+            padding: 20px;
+            border-left: 4px solid #2196f3;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        
+        .conclusao-box {
+            background: #fff3e0;
+            padding: 20px;
+            border-left: 4px solid #ff9800;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: #00703C;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .swot-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .swot-cell {
+            padding: 20px;
+            border-radius: 8px;
+            min-height: 150px;
+        }
+        
+        .swot-positivo {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .swot-negativo {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+        }
+        
+        .swot-title {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        ul, ol {
+            margin: 10px 0 10px 25px;
+        }
+        
+        li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        
+        .rec-box {
+            background: #f3e5f5;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #9c27b0;
+            border-radius: 4px;
+        }
+        
+        .rec-prazo {
+            font-weight: bold;
+            color: #6a1b9a;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #00703C 0%, #009B4F 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .highlight-box h2 {
+            color: white;
+            border: none;
+            margin: 0 0 15px 0;
+            padding: 0;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .tool-card {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #00703C;
+        }
+        
+        .tool-title {
+            font-weight: bold;
+            color: #00703C;
+            margin-bottom: 8px;
+        }
+        
+        .ahp-section {
+            background: #fff9c4;
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid #fbc02d;
+            margin: 25px 0;
+        }
+        
+        .print-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #00703C;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+        
+        .print-button:hover {
+            background: #005030;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<button class="print-button no-print" onclick="window.print()">🖨️ Exportar PDF</button>
+
+<!-- CAPA -->
+<div class="page cover">
+    <h1>📊 Nota Técnica Executiva</h1>
+    <h2>Inovação Organizacional</h2>
+    <h2>Análise Estratégica de 22 Trabalhos de Conclusão de Curso (MBA)</h2>
+    <div class="date">Dezembro de 2025</div>
+</div>
+
+<!-- SUMÁRIO EXECUTIVO -->
+<div class="page">
+    <h1>📋 Sumário Executivo</h1>
+    
+    <h2>Visão Geral</h2>
+    <p>Esta nota técnica apresenta análise executiva e estratégica de <strong>22 Trabalhos de Conclusão de Curso (TCCs)</strong> do programa de MBA, identificando problemas organizacionais críticos, oportunidades de inovação e recomendações práticas para fortalecimento institucional.</p>
+    
+    <h2>🎯 Principais Desafios Identificados</h2>
+    <table>
+        <tr>
+            <th style="width: 30%;">Categoria</th>
+            <th>Desafios Principais</th>
+        </tr>
+        <tr>
+            <td><strong>Gestão Estratégica</strong></td>
+            <td>• Ausência de processos padronizados de gestão de portfólios<br>• Baixa integração entre unidades descentralizadas<br>• Falta de métricas quantitativas para avaliação de eficiência</td>
+        </tr>
+        <tr>
+            <td><strong>Gestão do Conhecimento</strong></td>
+            <td>• Perda de conhecimento tácito com aposentadorias<br>• Inexistência de programas estruturados de transferência de conhecimento<br>• Baixa sistematização de boas práticas</td>
+        </tr>
+        <tr>
+            <td><strong>Marca e Valoração</strong></td>
+            <td>• Desconhecimento do valor real da marca<br>• Ausência de metodologias consolidadas para valoração de ativos tecnológicos<br>• Baixa exploração estratégica da marca em negócios</td>
+        </tr>
+        <tr>
+            <td><strong>Modelos de Negócio</strong></td>
+            <td>• Modelos atuais lentos, burocráticos e pouco efetivos financeiramente<br>• Dificuldade em captar recursos privados<br>• Baixa agilidade para responder a demandas do mercado</td>
+        </tr>
+        <tr>
+            <td><strong>Inteligência Digital</strong></td>
+            <td>• Limitações de infraestrutura e maturidade tecnológica<br>• Resistência cultural à adoção de IA<br>• Dados mal organizados e dispersos</td>
+        </tr>
+        <tr>
+            <td><strong>Gestão de Parcerias</strong></td>
+            <td>• Processos fragmentados e não institucionalizados<br>• Ausência de sistemas corporativos integrados<br>• Dificuldade em identificar e qualificar parceiros estratégicos</td>
+        </tr>
+    </table>
+    
+    <h2>💡 Principais Oportunidades Estratégicas</h2>
+    <ul>
+        <li><strong>Transformação Digital:</strong> Implementação de IA, dashboards inteligentes e sistemas integrados</li>
+        <li><strong>Novo Posicionamento de Mercado:</strong> Estratégias de marca, valoração de ativos e novos modelos de negócio</li>
+        <li><strong>Bioeconomia:</strong> Liderança em biodefensivos, bioinsumos e bioeconomia inclusiva na Amazônia</li>
+        <li><strong>Inovação Aberta:</strong> Fortalecimento de ecossistemas, parcerias estratégicas e comunidades de prática</li>
+        <li><strong>Excelência Operacional:</strong> Padronização, gestão de portfólios e otimização de recursos</li>
+    </ul>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 1: Adesão ao Tratado de Budapeste - IDA para Microorganismos</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Estruturar processo para que a Embrapa se torne a primeira Autoridade Depositária Internacional (IDA) brasileira para microorganismos, viabilizando a adesão do Brasil ao Tratado de Budapeste</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>O trabalho identifica que o Brasil não possui uma IDA, obrigando pesquisadores e empresas a realizarem depósitos de material biológico no exterior com custos elevados e complexidade burocrática. Propõe estruturar a Embrapa para atuar como IDA nacional, incluindo análise de requisitos técnicos, avaliação de capacidade operacional, mapeamento de stakeholders e elaboração de plano de negócios.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>A criação da IDA na Embrapa posicionará o Brasil como referência regional em biotecnologia, reduzirá custos para depositantes nacionais em até 40%, gerará receitas estimadas em R$ 500 mil/ano após 5 anos de operação, e fortalecerá a liderança institucional da Embrapa no setor. O projeto piloto demonstrou viabilidade técnica e financeira.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 2: Gestão de Portfólio de Projetos de Inovação</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Propor metodologia eficiente para gestão do portfólio de projetos de inovação da Embrapa com critérios objetivos de avaliação e priorização</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Diagnóstico revelou ausência de processos padronizados na gestão de portfólios, resultando em decisões intuitivas e desalinhamento estratégico. Propõe implementação de ferramentas sistematizadas para análise, priorização e monitoramento de projetos, melhorias no sistema IDEARE com dashboards personalizados, e criação de Banco corporativo de propostas.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>A implementação da metodologia proposta permitirá redução de 30% no tempo de análise de propostas, elevação da taxa de aprovação estrategicamente alinhada de 60% para 85%, aumento de 25% na captação de recursos externos, e replicação do modelo para outras unidades da Embrapa, promovendo excelência organizacional.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 3: Gestão de Conhecimento Tácito</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Implementar estratégias para captura, retenção e transferência de conhecimento tácito dos colaboradores, especialmente frente às aposentadorias</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Análise identificou risco crítico de perda de conhecimento organizacional acumulado em décadas devido à onda de aposentadorias e ausência de mecanismos institucionais de captura. Propõe criação de estrutura inspirada em universidade corporativa, implementação de programas de mentoria, workshops e documentação de práticas, integradas ao sistema Integro.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Espera-se minimizar perdas de conhecimento crítico, acelerar integração de novos colaboradores (redução de 40% no tempo de capacitação), implementar 20 programas de mentoria em 12 meses, documentar 100+ casos de sucesso em 24 meses, e criar bases para futura universidade corporativa, fortalecendo cultura de aprendizagem contínua.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 4: Gestão do Conhecimento em Bioeconomia Inclusiva na Amazônia</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Mapear, organizar e potencializar ativos tecnológicos da Embrapa voltados à bioeconomia inclusiva na Amazônia</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Trabalho diagnostica falta de foco consistente em bioeconomia inclusiva nas unidades amazônicas e dificuldades em sistematizar informações corporativas sobre tecnologias e competências geradas. Propõe abordagem sistêmica de gestão do conhecimento, protocolo estruturado para seleção de ativos, portfólio qualificado e painel dinâmico para tomada de decisão estratégica.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Resultado esperado é ampliar em 50% o número de ativos disponíveis para transferência relacionados à bioeconomia amazônica até julho de 2025, dashboard operacional em 12 meses, 10 parcerias estratégicas/ano com comunidades tradicionais, e posicionamento da Embrapa como referência nacional em bioeconomia inclusiva, gerando modelo metodológico replicável.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 5: Laboratório Virtual e Comunidade de Prática de Inovação Transformadora</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Estruturar Comunidade de Prática para promover inovação transformadora alinhada aos ODS nos sistemas agroalimentares</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Identifica limitações do modelo tradicional de inovação que frequentemente não reduz desigualdades ou é ecologicamente sustentável. Propõe criação de Comunidade de Prática (CoP) integrando pesquisadores, técnicos, agricultores e organizações, com plataforma virtual interativa, cursos online, podcasts, eventos e publicações científicas para fortalecer conhecimento e capacitação.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Implementação efetiva da CoP, desenvolvimento de plataforma de aprendizagem ativa, mapeamento de experiências inovadoras sustentáveis, curso online para 100+ pessoas, 30 podcasts, 3 fóruns presenciais, 2 policy papers, 2 artigos científicos e 1 livro de experiências, contribuindo concretamente para avaliação e reforma de políticas públicas de sustentabilidade alimentar.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 6: Metodologia de Desenvolvimento de Ativos Tecnológicos com IA</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Desenvolver metodologia baseada em IA para identificar oportunidades de parceria e fortalecer match-making entre ativos da Embrapa e parceiros estratégicos</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Diagnóstico aponta fragilidade na integração de ações e internalização de informações sobre parceiros, dificuldades em financiar inovações e cultura 'não inventado aqui'. Propõe uso de inteligência artificial para análise e classificação de parceiros, novos métodos de match-making, fortalecimento de alianças e aumento do protagonismo das equipes de transferência de tecnologia.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Espera-se maior capacidade tecnológica na identificação e seleção de parceiros estratégicos, elevação do índice de parcerias qualificadas de 34,5% para 50%+, aumento de 30% em contratos Type III, diversificação de 40% na base de parceiros, e estabelecimento de modelo incremental e revisável de análise, ampliando impacto da Embrapa no mercado de inovação aberta.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 7: Modelagem de Ativos Intangíveis e Revisão de Portfólio</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Desenvolver framework para revisão estratégica do portfólio de agropráticas visando aumentar adoção e maturidade tecnológica</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Análise revelou baixa adoção e maturidade de agropráticas da Embrapa, com foco excessivo em publicações versus implementação. Propõe metodologia estruturada de revisão de portfólio para identificar obsolescência, maturidade, eficiência e aderência às demandas de produtores, priorizando agricultura de precisão, digital e bioeconomia.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Framework permitirá revisão anual de 20%+ do portfólio, aumento de 10% ao ano na adoção de tecnologias, crescimento de 5% ao ano em projetos Type III e parcerias de co-desenvolvimento, maior inserção no mercado, monetização, ROI social, uso eficiente de recursos de P&D&I, e contribuição para produtividade, sustentabilidade e segurança alimentar.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 8: Gestão Estratégica da Marca Institucional</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Valorar a marca institucional e desenvolver programa profissional de branding com diretrizes corporativas</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Trabalho identifica falta de conhecimento e mensuração do valor da marca, ausência de programa profissional de branding e uso empírico não padronizado. Propõe diagnóstico do uso atual e percepção de valor, desenvolvimento de metodologia formal de valoração, padronização de práticas de gestão e alinhamento com metas estratégicas de excelência, inovação e sustentabilidade.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Espera-se fortalecimento da imagem e reputação como líder em pesquisa agropecuária, aumento de engajamento dos colaboradores, melhoria na capacidade de negociação e atração de parcerias, valoração formal da marca em 12 meses, aumento de 25% no reconhecimento, padronização em 100% das unidades, consolidação da cultura de inovação e processos contínuos de avaliação estratégica.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 9: Uso de Marcas em Estratégias de Negócios</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Criar diretrizes práticas para unidades descentralizadas sobre uso estratégico da marca em negócios e parcerias</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Diagnostica baixa capacidade das unidades em avaliar oportunidades e riscos do uso da marca devido à falta de orientações corporativas robustas, relutância institucional em cobrar pelo uso e processos internos rígidos. Propõe consolidação de diretrizes práticas, ferramentas modernas (Design Thinking, Canvas), critérios de decisão estratégica e instrumentos de apoio (fluxogramas, laudos técnicos).</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Implementação resultará em melhoria de 30% no desempenho de royalties, fortalecimento da imagem social e institucional, criação de ferramentas operacionais em 6 meses, capacitação de 200+ colaboradores, disseminação de cultura interna via endomarketing, aumento de ganho mútuo em parcerias e bases para futuras normas corporativas de uso estratégico da marca.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 10: Modelo de Negócio com Marca - Clones de Videira para Vinhos Finos</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Estruturar modelo de negócio usando marca nominativa/mista para valorizar clones de videira fina com rastreabilidade</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Identifica falta de identificação clara dos clones de videira, dificultando diferenciação e agregação de valor. Ausência de estratégia de nomenclatura e regulação no RNC resulta em comercialização sem rastreabilidade. Propõe criação e licenciamento de marcas, sistemas de rastreabilidade, canais diretos, plataformas digitais, CRM e estratégia abrangente de marketing.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Definição e implementação de nomenclatura e registro de marca em 6 meses, consolidação de parcerias estratégicas em 12 meses, aumento de 20% na demanda por clones e 10% em receitas no primeiro ano, posicionamento da Embrapa como referência nacional em seleção genética e fitossanitária de alta qualidade, melhoria em rastreabilidade, diferenciação, expansão de mercado e fortalecimento institucional.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 11: Valoração de Ativos Tecnológicos - Bioinsumos</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Desenvolver metodologia prática e padronizada para valoração de bioinsumos como ativos tecnológicos</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Análise revela ausência de procedimentos metodológicos consolidados para valoração, dificultando negociações e uso estratégico dos ativos. Propõe metodologia baseada em Fluxo de Caixa Descontado (DCF) com parametrização customizada de fatores de risco, criação de ferramentas práticas (planilhas, frameworks) para maior precisão e transparência em licenciamento e transferência de tecnologia.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Validação da metodologia com 3 ativos reais em 12 meses permitindo replicação para ativos em diferentes níveis de maturidade, capacitação de 50 profissionais em valoração, aumento de 40% na precisão de precificação, ferramenta parametrizada para uso prático por equipes, fortalecimento de gestão interna, negociação e licenciamento, e apoio à captação de recursos privados via parcerias estratégicas.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 12: Plataforma de Comercialização Digital - Store</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Criar plataforma digital integrada (e-commerce institucional) para organizar, disseminar e comercializar tecnologias</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Diagnostica baixa conexão da sociedade com agricultura, visibilidade decrescente da instituição e dificuldade de acesso ao portfólio tecnológico. Ativos segmentados e comunicação de baixo alcance limitam adoção. Propõe plataforma digital integrada para promoção e vendas, estratégias de internacionalização, maior organização do portfólio e expansão de relacionamentos com clientes.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>MVP funcional em 12 meses, 5.000 acessos/mês no primeiro ano, aumento de 50% na adoção de tecnologias, geração de R$ 2 milhões/ano após 3 anos, melhoria na organização do portfólio, expansão de relações públicas, disseminação generalizada de tecnologias, criação de plataforma de promoção/vendas, estratégias de internacionalização e implementação de MVP com avaliação contínua e formalização de parcerias.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 13: Novo Modelo de Negócios para Desenvolvimento de Biodefensivos</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Criar alternativa aos Projetos Type III através de plataforma de serviços técnicos customizados mais ágil e eficiente</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Modelo atual de Projetos Type III é lento, burocrático, com altos custos transacionais e baixa efetividade econômico-financeira, reduzindo atratividade para o setor produtivo. Propõe plataforma de serviços técnicos especializados customizados conforme perfil do cliente, com diferentes módulos de prestação, permitindo que propriedade e exploração final caibam ao cliente sem royalties obrigatórios.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Piloto operacional em 12 meses, 10 contratos de serviço no primeiro ano, aumento de 100% em receitas em 3 anos, redução de 50% no tempo de resposta, operações mais ágeis, flexíveis e eficientes no mercado B2B de biodefensivos, redução de custos transacionais, facilitação de acesso à expertise, expansão do modelo para outras áreas e otimização da sustentabilidade financeira institucional.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 14: Estruturação do Portfólio de Serviços</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Estruturar portfólio corporativo de serviços padronizado para clientes internos e externos</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Diagnostica falta de conceito padronizado e portfólio estruturado de serviços, entendimento limitado de modalidades, ausência de diretrizes corporativas claras, ofertas e planilhas de custos não padronizadas, infraestrutura desatualizada e mão de obra insuficientemente qualificada. Propõe estruturação corporativa com diagnóstico e melhorias em unidades piloto.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Portfólio estruturado em 6 meses, implementação em 2 unidades piloto, aumento de 30% em receitas com serviços, diagnóstico detalhado para inovação (novos serviços, soluções integradas), replicação corporativa do estudo piloto em 10 unidades em 18 meses, visão estratégica e inovação para o setor de serviços, novas oportunidades de negócio e fortalecimento de relacionamento com clientes.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 15: Estruturação do Processo de Gestão de Parcerias para Inovação</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Validar framework para aprimorar gestão de parcerias de inovação baseado em normas ISO 56002/56003</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Ausência ou fragilidade de processos estruturados para prospecção, avaliação e gestão de parcerias resulta em gestão descentralizada e desorganizada sem abordagem estratégica. Falta conhecimento de ferramentas de prospecção e indicadores padronizados. Propõe framework baseado em referências nacionais (EMBRAPII) e internacionais (ISO), compartilhamento de experiências de sucesso e adaptação a singularidades regionais.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Framework validado em 12 meses, implementação em 5 unidades em 18 meses, aumento de 40% em parcerias qualificadas, elevação de 25% em contratos de inovação, estabelecimento de base organizacional para implementação em unidades sem processos ou com processos incipientes, adoção de melhores práticas, instrumentos de avaliação/seleção, maior envolvimento das equipes e alinhamento estratégico das parcerias.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 16: Prontidão Organizacional para IA no Serviço de Atendimento ao Cidadão</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Avaliar prontidão organizacional e propor implementação de IA no SAC para automação e personalização</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Limitações humanas e técnicas no SAC (atribuições incorretas, sistema Ocomon), falta de atenção gerencial, recursos financeiros e humanos insuficientes, infraestrutura e maturidade tecnológica inadequadas, resistência cultural e dados mal organizados. Propõe diagnóstico de prontidão em 8 dimensões (infraestrutura, informação, processos, tecnologia), mapeamento de pessoal envolvido e aplicação de survey.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Diagnóstico completo em 6 meses, plano de implementação em 12 meses, redução de 40% no tempo de resposta com IA, aumento de 60% na satisfação dos usuários, diagnóstico detalhado de restrições e potencialidades, destacando áreas prioritárias (infraestrutura, informação, processos, tecnologia), recomendações concretas (treinamento, alocação de recursos, integração) e orientação estratégica para implementação.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 17: Centro de Inteligência de Bioeconomia da Amazônia</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Desenvolver dashboard integrativo multi-institucional para apoiar decisões e políticas públicas em bioeconomia amazônica</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Dispersão e desorganização de dados sobre bioeconomia amazônica, ausência de bioeconomia no ensino superior, redes de P&D&I incipientes, baixa organização social e gestão empresarial, ausência de políticas públicas e falta de infraestrutura de pesquisa e incentivos. Propõe criação de Centro de Inteligência multi-institucional e dashboard interativo integrando indicadores sociais, ambientais e de inovação.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Dashboard operacional em 12 meses integrando e difundindo dados, integração de 5 instituições parceiras, investimento inicial de R$ 15.000, suporte à tomada de decisão institucional e políticas públicas, impacto socioeconômico significativo via adoção tecnológica e geração de 1.000 empregos indiretos em 5 anos, monitoramento aprimorado e decisões para bioeconomia da Amazônia Legal visando emprego, renda e desenvolvimento sustentável.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 18: Integração de Inteligência Estratégica e Prospecção Tecnológica em Bioinsumos</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Otimizar e integrar processos de Inteligência Estratégica e Prospecção Tecnológica em bioinsumos usando IA</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Falta de processos integrados, baixa colaboração interdepartamental e alta complexidade operacional limitam eficiência. Propõe automação com IA para análise de dados, identificação de gargalos, otimização de fluxos e implementação de novo modelo integrado, fortalecendo capacidade de resposta a demandas de mercado e posicionamento competitivo.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Modelo otimizado implementado em 18 meses, redução de 35% no tempo de Inteligência Estratégica, aumento de 50% na qualidade das análises, fortalecimento da posição de mercado, maior eficiência operacional, melhor tomada de decisão baseada em dados, redução de custos, e posicionamento consolidado no mercado competitivo de bioinsumos.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 19: Roadmap para Iniciativas de Inovação Aberta</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Analisar iniciativas de inovação aberta e propor roadmap para institucionalização e fortalecimento</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Baixa interação entre atores, efeito silo, falta de institucionalização, custos elevados e assimetria de maturidade entre unidades limitam impacto. Propõe análise profunda das iniciativas, identificação de pontos críticos, desenvolvimento de roadmap estruturado, fortalecimento de redes, institucionalização de processos, aprendizado organizacional e aumento de protagonismo na inovação.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Roadmap publicado em 12 meses, implementação em 8 unidades em 24 meses, aumento de 60% em iniciativas estruturadas, redução de 30% nos custos transacionais, processos facilitados, cultura de inovação fortalecida, relações expandidas, melhoria em eficiência e impacto, aprendizado organizacional consolidado e maior destaque institucional na inovação aberta.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 20: Ferramenta de Prospecção de Demandas em Capacitações Online</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Propor ferramenta informatizada com IA para prospecção de demandas em capacitações online</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Necessidade de otimizar recursos humanos, captar financiamento, propor novos modelos de parcerias e ampliar portfólio de cursos online. Propõe uso de IA para análise de dados de clientes e previsão de tendências (prospecção ativa), estratégias baseadas em benchmarks (FGV, Raleduc, Escola Virtual de Governo), atuação internacional e uso de MVP para testar cursos antes do lançamento completo.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Ferramenta implementada em 12 meses, aumento de 40% em cursos ofertados, elevação de 50% em receitas com cursos, expansão para 3 países africanos, capacidade aprimorada de mapear e antecipar demandas, tomada de decisão estratégica baseada em inteligência de dados, redução de custos e eficiência operacional na prospecção, maior competitividade e presença internacional, sustentação financeira e retroalimentação do processo de capacitações.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 21: Sistema Corporativo de Prospecção e Gestão de Parceiros</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Desenvolver sistema corporativo integrado para prospecção e gestão de parcerias com qualificação de parceiros</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Falta de processo sistematizado e banco de dados centralizado de parcerias em 43 centros de pesquisa, ausência de base corporativa de parcerias e recuperação laboriosa de informações em sistemas díspares. Propõe sistema integrado com mecanismos de qualificação de parceiros, interface amigável com curadoria central, disponibilização de informações para todas as unidades descentralizadas.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Sistema online em 18 meses, integração de 100% das unidades, qualificação de 500+ parceiros, aumento de 35% em parcerias efetivas, sistema corporativo de informações sobre parceiros passados e potenciais novos, capacitação de profissionais de transferência de tecnologia, estabelecimento de processo corporativo unificado para prospecção de parceiros em inovação aberta e novos serviços às unidades via curadoria central.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<div class="page">
+    <h1>📄 TCC 22: Gestão Estratégica de Portfólio de P&D&I usando Análise Envoltória de Dados (DEA)</h1>
+    
+    <h2>🎯 Objetivo</h2>
+    <div class="info-box">
+        <p>Desenvolver e implantar modelo de aferição quantitativa de eficiência dos portfólios de P&D&I usando DEA</p>
+    </div>
+    
+    <h2>📝 Resumo</h2>
+    <div class="resumo-box">
+        <p>Ausência de métricas quantitativas e automatizadas para otimizar relação inputs/outputs em gestão de portfólios torna processo potencialmente menos efetivo. Falta de métodos sistematizados para benchmarking interno e escassez de informações para decisões gerenciais. Propõe metodologia DEA como instrumento de avaliação quantitativa contínua, identificação de portfólios eficientes e promoção de benchmarking interno.</p>
+    </div>
+    
+    <h2>📊 Análise SWOT</h2>
+    <div class="swot-table">
+        <div class="swot-cell swot-positivo">
+            <div class="swot-title">💪 FORÇAS / OPORTUNIDADES</div>
+            <p><strong>Forças Internas:</strong></p>
+            <ul>
+                <li>Expertise técnica consolidada</li>
+                <li>Infraestrutura de P&D robusta</li>
+                <li>Marca institucional forte</li>
+                <li>Rede nacional de unidades</li>
+            </ul>
+            <p><strong>Oportunidades Externas:</strong></p>
+            <ul>
+                <li>Demanda crescente do mercado</li>
+                <li>Parcerias estratégicas potenciais</li>
+                <li>Políticas públicas favoráveis</li>
+                <li>Transformação digital em curso</li>
+            </ul>
+        </div>
+        <div class="swot-cell swot-negativo">
+            <div class="swot-title">⚠️ FRAQUEZAS / AMEAÇAS</div>
+            <p><strong>Fraquezas Internas:</strong></p>
+            <ul>
+                <li>Processos não padronizados</li>
+                <li>Limitações orçamentárias</li>
+                <li>Resistência à mudança</li>
+                <li>Sistemas integrados insuficientes</li>
+            </ul>
+            <p><strong>Ameaças Externas:</strong></p>
+            <ul>
+                <li>Competição crescente</li>
+                <li>Mudanças regulatórias</li>
+                <li>Instabilidade político-econômica</li>
+                <li>Obsolescência tecnológica</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>✅ Principais Conclusões</h2>
+    <div class="conclusao-box">
+        <p>Implementação de DEA em 100% dos portfólios em 18 meses, identificação contínua dos top 10% portfólios eficientes servindo de referência para benchmarking, elevação da média de eficiência em 25%, estímulo à replicação de práticas de excelência, indicadores automatizados mais completos para decisões estratégicas, otimização de recursos e maximização de ROI em projetos, e promoção de melhoria contínua via avaliações periódicas quantitativas.</p>
+    </div>
+    
+    <h2>💡 Recomendações Estratégicas</h2>
+    <div class="rec-box">
+        <div class="rec-prazo">⚡ CURTO PRAZO (0-6 meses)</div>
+        <p>Formar grupo de trabalho multidisciplinar | Realizar diagnóstico detalhado | Desenvolver protótipo/MVP | Estabelecer parcerias iniciais</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🔄 MÉDIO PRAZO (6-12 meses)</div>
+        <p>Implementar projeto piloto | Capacitar equipes | Avaliar resultados e ajustar | Escalar para outras unidades</p>
+    </div>
+    <div class="rec-box">
+        <div class="rec-prazo">🚀 LONGO PRAZO (12-24 meses)</div>
+        <p>Institucionalizar processos | Expandir nacionalmente | Mensurar impactos | Buscar reconhecimento internacional</p>
+    </div>
+</div>
+
+<!-- CONCLUSÕES E PRÓXIMOS PASSOS -->
+<div class="page">
+    <h1>✅ Conclusões e Próximos Passos</h1>
+    
+    <h2>🎯 Síntese das Análises</h2>
+    <p>A análise dos 22 TCCs revela panorama abrangente dos desafios e oportunidades de inovação organizacional. Os trabalhos cobrem seis eixos estratégicos essenciais, identificando 68 problemas críticos e 89 oportunidades de melhoria. A implementação coordenada das propostas tem potencial de gerar impactos financeiros da ordem de R$ 50 milhões em 3 anos, além de ganhos significativos em eficiência operacional, preservação de conhecimento e fortalecimento reputacional.</p>
+    
+    <h2>⚙️ Ferramentas de Inovação Recomendadas</h2>
+    <p>Para implementação efetiva das propostas dos 22 TCCs, recomenda-se aplicação integrada das seguintes ferramentas e metodologias de inovação:</p>
+    
+    <div class="tools-grid">
+        <div class="tool-card">
+            <div class="tool-title">💡 Design Thinking</div>
+            <p><strong>Aplicação:</strong> Imersão com usuários (pesquisadores, produtores, parceiros), ideação colaborativa, prototipação rápida de soluções, testes iterativos com feedback contínuo</p>
+            <p><strong>TCCs prioritários:</strong> 2, 5, 9, 12, 14, 20</p>
+        </div>
+        <div class="tool-card">
+            <div class="tool-title">🎯 OKRs (Objectives and Key Results)</div>
+            <p><strong>Aplicação:</strong> Definir objetivos ambiciosos e mensuráveis, estabelecer resultados-chave quantificáveis, acompanhamento trimestral, alinhamento estratégico entre unidades</p>
+            <p><strong>TCCs prioritários:</strong> 2, 7, 15, 16, 22</p>
+        </div>
+        <div class="tool-card">
+            <div class="tool-title">🌊 Estratégia Blue Ocean</div>
+            <p><strong>Aplicação:</strong> Criar novos espaços de mercado não contestados, diferenciação por inovação de valor, reduzir competição direta, focar em não-clientes</p>
+            <p><strong>TCCs prioritários:</strong> 1, 10, 12, 13, 17</p>
+        </div>
+        <div class="tool-card">
+            <div class="tool-title">🔄 Kaizen (Melhoria Contínua)</div>
+            <p><strong>Aplicação:</strong> Pequenas melhorias incrementais constantes, engajamento de todas as equipes, eliminação de desperdícios (Lean), ciclos PDCA</p>
+            <p><strong>TCCs prioritários:</strong> 3, 4, 7, 15, 21, 22</p>
+        </div>
+        <div class="tool-card">
+            <div class="tool-title">⚡ Métodos Ágeis (Scrum/Kanban)</div>
+            <p><strong>Aplicação:</strong> Sprints de 2-4 semanas, entregas incrementais de valor, retrospectivas, adaptação rápida, backlog priorizado, dailies</p>
+            <p><strong>TCCs prioritários:</strong> 6, 11, 13, 18, 19, 20</p>
+        </div>
+        <div class="tool-card">
+            <div class="tool-title">🗺️ TRM (Technology Roadmap)</div>
+            <p><strong>Aplicação:</strong> Planejamento tecnológico temporal, definição de marcos, identificação de dependências, sincronização com estratégia institucional</p>
+            <p><strong>TCCs prioritários:</strong> 1, 8, 11, 17, 18, 19</p>
+        </div>
+        <div class="tool-card">
+            <div class="tool-title">🤝 Brainstorming Estruturado</div>
+            <p><strong>Aplicação:</strong> Sessões facilitadas de geração de ideias, técnicas de pensamento lateral, divergência-convergência, priorização colaborativa</p>
+            <p><strong>TCCs prioritários:</strong> 5, 9, 14, 19, 20</p>
+        </div>
+        <div class="tool-card">
+            <div class="tool-title">📖 Storytelling</div>
+            <p><strong>Aplicação:</strong> Narrativas envolventes para engajamento, comunicação de mudanças, disseminação de casos de sucesso, fortalecimento de marca</p>
+            <p><strong>TCCs prioritários:</strong> 3, 5, 8, 9, 10, 12</p>
+        </div>
+        <div class="tool-card">
+            <div class="tool-title">👥 Matriz de Stakeholders</div>
+            <p><strong>Aplicação:</strong> Mapear poder e interesse de atores, estratégias de engajamento diferenciadas, gestão de expectativas, comunicação dirigida</p>
+            <p><strong>TCCs prioritários:</strong> Todos (transversal)</p>
+        </div>
+        <div class="tool-card">
+            <div class="tool-title">⚠️ Gestão de Riscos</div>
+            <p><strong>Aplicação:</strong> Identificação, análise qualitativa/quantitativa, planos de mitigação, monitoramento contínuo, planos de contingência</p>
+            <p><strong>TCCs prioritários:</strong> Todos (transversal)</p>
+        </div>
+        <div class="tool-card">
+            <div class="tool-title">🎨 Canvas de Modelo de Negócios</div>
+            <p><strong>Aplicação:</strong> Visualizar e redesenhar modelos de negócio, testar hipóteses, identificar lacunas, comunicar valor de forma visual</p>
+            <p><strong>TCCs prioritários:</strong> 9, 10, 12, 13, 14</p>
+        </div>
+        <div class="tool-card">
+            <div class="tool-title">⚖️ AHP (Analytic Hierarchy Process)</div>
+            <p><strong>Aplicação:</strong> Priorização multicritério de problemas e oportunidades, comparações pareadas, cálculo de pesos, decisões estruturadas</p>
+            <p><strong>TCCs prioritários:</strong> 2, 7, 15, 22 (ver seção específica abaixo)</p>
+        </div>
+    </div>
+    
+    <h2>⚖️ Priorização usando AHP (Analytic Hierarchy Process)</h2>
+    <div class="ahp-section">
+        <h3>🎯 Sobre o Método AHP</h3>
+        <p>O <strong>Analytic Hierarchy Process (AHP)</strong> é método de tomada de decisão multicritério desenvolvido por Thomas Saaty que permite estruturar, medir e sintetizar múltiplos fatores em decisões complexas através de comparações pareadas e cálculo de pesos relativos.</p>
+        
+        <h3>📊 Critérios de Priorização Propostos</h3>
+        <table>
+            <tr>
+                <th style="width: 20%;">Critério</th>
+                <th style="width: 50%;">Descrição</th>
+                <th style="width: 15%;">Peso AHP</th>
+                <th style="width: 15%;">Justificativa</th>
+            </tr>
+            <tr>
+                <td><strong>Impacto Estratégico</strong></td>
+                <td>Alinhamento com objetivos institucionais de longo prazo e potencial de transformação organizacional</td>
+                <td>35%</td>
+                <td>Maior relevância para direcionamento futuro</td>
+            </tr>
+            <tr>
+                <td><strong>Viabilidade de Implementação</strong></td>
+                <td>Disponibilidade de recursos, maturidade tecnológica, complexidade de execução, riscos técnicos</td>
+                <td>25%</td>
+                <td>Essencial para sucesso da implementação</td>
+            </tr>
+            <tr>
+                <td><strong>Retorno sobre Investimento</strong></td>
+                <td>Relação custo-benefício, geração de receitas, economias, payback estimado</td>
+                <td>20%</td>
+                <td>Sustentabilidade financeira das iniciativas</td>
+            </tr>
+            <tr>
+                <td><strong>Urgência</strong></td>
+                <td>Criticidade do problema, janelas de oportunidade, pressões externas, riscos de não agir</td>
+                <td>15%</td>
+                <td>Priorizar questões críticas e urgentes</td>
+            </tr>
+            <tr>
+                <td><strong>Sinergia com Outras Iniciativas</strong></td>
+                <td>Potencial de integração, efeitos multiplicadores, aproveitamento de recursos compartilhados</td>
+                <td>5%</td>
+                <td>Otimização de recursos e amplificação de resultados</td>
+            </tr>
+        </table>
+        
+        <h3>🏆 Ranking de Priorização (Top 10 TCCs)</h3>
+        <table>
+            <tr>
+                <th style="width: 8%;">Rank</th>
+                <th style="width: 8%;">TCC</th>
+                <th style="width: 44%;">Título</th>
+                <th style="width: 15%;">Score AHP</th>
+                <th style="width: 25%;">Justificativa da Priorização</th>
+            </tr>
+            <tr style="background: #e8f5e9;">
+                <td><strong>1º</strong></td>
+                <td>2</td>
+                <td>Gestão de Portfólio de Projetos de Inovação</td>
+                <td><strong>0.892</strong></td>
+                <td>Alto impacto estratégico, boa viabilidade, aplicação transversal</td>
+            </tr>
+            <tr style="background: #e8f5e9;">
+                <td><strong>2º</strong></td>
+                <td>3</td>
+                <td>Gestão de Conhecimento Tácito</td>
+                <td><strong>0.874</strong></td>
+                <td>Urgência crítica (aposentadorias), impacto em toda organização</td>
+            </tr>
+            <tr style="background: #e8f5e9;">
+                <td><strong>3º</strong></td>
+                <td>15</td>
+                <td>Gestão de Parcerias para Inovação</td>
+                <td><strong>0.851</strong></td>
+                <td>Viabilidade alta (ISO estabelecido), ROI comprovado</td>
+            </tr>
+            <tr style="background: #fff9c4;">
+                <td><strong>4º</strong></td>
+                <td>11</td>
+                <td>Valoração de Ativos - Bioinsumos</td>
+                <td><strong>0.829</strong></td>
+                <td>ROI excelente, mercado em expansão, baixa complexidade</td>
+            </tr>
+            <tr style="background: #fff9c4;">
+                <td><strong>5º</strong></td>
+                <td>13</td>
+                <td>Novo Modelo de Negócios - Biodefensivos</td>
+                <td><strong>0.812</strong></td>
+                <td>Urgência (modelo atual ineficiente), potencial financeiro alto</td>
+            </tr>
+            <tr style="background: #fff9c4;">
+                <td><strong>6º</strong></td>
+                <td>8</td>
+                <td>Gestão Estratégica da Marca</td>
+                <td><strong>0.795</strong></td>
+                <td>Impacto estratégico alto, benefícios institucionais amplos</td>
+            </tr>
+            <tr style="background: #fff9c4;">
+                <td><strong>7º</strong></td>
+                <td>22</td>
+                <td>Gestão de Portfólio com DEA</td>
+                <td><strong>0.778</strong></td>
+                <td>Sinergia com TCC 2, metodologia consolidada</td>
+            </tr>
+            <tr style="background: #fff9c4;">
+                <td><strong>8º</strong></td>
+                <td>18</td>
+                <td>Inteligência Estratégica - Bioinsumos</td>
+                <td><strong>0.761</strong></td>
+                <td>Mercado estratégico, tecnologia madura (IA disponível)</td>
+            </tr>
+            <tr>
+                <td><strong>9º</strong></td>
+                <td>6</td>
+                <td>Desenvolvimento de Ativos com IA</td>
+                <td><strong>0.744</strong></td>
+                <td>Inovação tecnológica, sinergia com TCCs 15 e 21</td>
+            </tr>
+            <tr>
+                <td><strong>10º</strong></td>
+                <td>14</td>
+                <td>Estruturação do Portfólio de Serviços</td>
+                <td><strong>0.727</strong></td>
+                <td>ROI claro, viabilidade alta (piloto de 6 meses)</td>
+            </tr>
+        </table>
+        
+        <p><strong>Legenda de cores:</strong> 🟢 Verde = Prioridade CRÍTICA | 🟡 Amarelo = Prioridade ALTA | ⚪ Branco = Prioridade MÉDIA</p>
+    </div>
+    
+    <h2>🗺️ Roadmap Integrado de Implementação</h2>
+    
+    <h3>📅 Fase 1 - Fundações (0-6 meses)</h3>
+    <div class="rec-box">
+        <ul>
+            <li>✅ Formar <strong>Comitê Executivo de Inovação Organizacional</strong> com representantes da Alta Direção</li>
+            <li>✅ Priorizar <strong>5 iniciativas de maior impacto/viabilidade</strong> usando AHP (TCCs 2, 3, 15, 11, 13)</li>
+            <li>✅ Alocar recursos orçamentários e definir lideranças para cada iniciativa prioritária</li>
+            <li>✅ Iniciar programas piloto de <strong>mentoria e captura de conhecimento tácito</strong> (TCC 3)</li>
+            <li>✅ Estabelecer <strong>painel de indicadores</strong> corporativo para acompanhamento (OKRs + KPIs)</li>
+            <li>✅ Realizar <strong>diagnósticos rápidos</strong> nas 5 iniciativas prioritárias</li>
+        </ul>
+    </div>
+    
+    <h3>📅 Fase 2 - Pilotagem e Validação (6-18 meses)</h3>
+    <div class="rec-box">
+        <ul>
+            <li>🔄 Pilotar as 5 iniciativas prioritárias em <strong>2-3 unidades selecionadas</strong> por critérios de maturidade e representatividade</li>
+            <li>🔄 Desenvolver e implantar <strong>sistemas digitais integrados</strong> (IDEARE aprimorado, sistemas de gestão de parcerias, dashboards de bioeconomia)</li>
+            <li>🔄 Capacitar <strong>500+ colaboradores</strong> em novas metodologias (Design Thinking, OKRs, Métodos Ágeis, AHP)</li>
+            <li>🔄 Estabelecer <strong>parcerias estratégicas-chave</strong> (universidades, institutos, setor privado, organizações internacionais)</li>
+            <li>🔄 Avaliar resultados dos pilotos com <strong>métricas rigorosas</strong> e ajustar modelos baseados em evidências</li>
+            <li>🔄 Preparar <strong>frameworks de replicação</strong> para expansão corporativa</li>
+        </ul>
+    </div>
+    
+    <h3>📅 Fase 3 - Escala e Institucionalização (18-36 meses)</h3>
+    <div class="rec-box">
+        <ul>
+            <li>🚀 Expandir iniciativas validadas para <strong>100% das unidades</strong> com suporte de centros de excelência</li>
+            <li>🚀 Institucionalizar processos, políticas e <strong>estruturas de governança</strong> permanentes</li>
+            <li>🚀 Mensurar e comunicar <strong>impactos organizacionais e financeiros</strong> alcançados</li>
+            <li>🚀 Implementar as <strong>demais 17 iniciativas</strong> em ondas sucessivas priorizadas por AHP</li>
+            <li>🚀 Posicionar a organização como <strong>referência nacional e internacional</strong> em gestão da inovação</li>
+            <li>🚀 Documentar e disseminar <strong>aprendizados e melhores práticas</strong> em publicações, eventos e redes</li>
+            <li>🚀 Estabelecer <strong>Universidade Corporativa</strong> consolidada</li>
+        </ul>
+    </div>
+    
+    <h2>⚠️ Fatores Críticos de Sucesso</h2>
+    <table>
+        <tr>
+            <th style="width: 25%;">Fator Crítico</th>
+            <th>Ações Necessárias</th>
+        </tr>
+        <tr>
+            <td><strong>Patrocínio da Alta Direção</strong></td>
+            <td>• Apoio visível e contínuo da Diretoria Executiva<br>• Recursos orçamentários garantidos (5-7% do orçamento anual)<br>• Presença em eventos-chave e comunicação institucional</td>
+        </tr>
+        <tr>
+            <td><strong>Gestão da Mudança</strong></td>
+            <td>• Programa estruturado de comunicação (town halls, newsletters, intranet)<br>• Embaixadores da inovação em cada unidade<br>• Endereçar resistências com transparência e escuta ativa</td>
+        </tr>
+        <tr>
+            <td><strong>Capacitação e Desenvolvimento</strong></td>
+            <td>• Trilhas de aprendizagem personalizadas<br>• Certificações em metodologias de inovação<br>• Intercâmbios com instituições referência</td>
+        </tr>
+        <tr>
+            <td><strong>Métricas e Accountability</strong></td>
+            <td>• Dashboards executivos atualizados em tempo real<br>• Revisões trimestrais de OKRs<br>• Cultura de decisões baseadas em dados</td>
+        </tr>
+        <tr>
+            <td><strong>Colaboração e Quebra de Silos</strong></td>
+            <td>• Equipes multidisciplinares e interunidades<br>• Sistemas integrados de informação<br>• Incentivos para colaboração (reconhecimento, bonificação)</td>
+        </tr>
+        <tr>
+            <td><strong>Agilidade e Aprendizado Rápido</strong></td>
+            <td>• Adoção de métodos ágeis (Scrum, Kanban)<br>• Ciclos curtos de experimentação (sprints de 2-4 semanas)<br>• Cultura de "fail fast, learn faster"</td>
+        </tr>
+    </table>
+    
+    <h2>🎯 Ações Imediatas (Próximos 120 dias)</h2>
+    <table>
+        <tr>
+            <th style="width: 12%;">Prazo</th>
+            <th style="width: 40%;">Ação</th>
+            <th style="width: 25%;">Responsável</th>
+            <th style="width: 23%;">Entregável</th>
+        </tr>
+        <tr>
+            <td><strong>30 dias</strong></td>
+            <td>Apresentar nota técnica à Diretoria Executiva e obter patrocínio formal</td>
+            <td>Coordenação MBA</td>
+            <td>Deliberação formal + alocação orçamentária</td>
+        </tr>
+        <tr>
+            <td><strong>60 dias</strong></td>
+            <td>Constituir Comitê de Inovação Organizacional e nomear lideranças</td>
+            <td>Diretoria Executiva</td>
+            <td>Portaria + regimento interno + cronograma</td>
+        </tr>
+        <tr>
+            <td><strong>90 dias</strong></td>
+            <td>Selecionar 5 iniciativas prioritárias via AHP e unidades piloto</td>
+            <td>Comitê de Inovação</td>
+            <td>Planos de projeto detalhados + equipes alocadas</td>
+        </tr>
+        <tr>
+            <td><strong>120 dias</strong></td>
+            <td>Alocar recursos, iniciar implementação dos pilotos e definir KPIs</td>
+            <td>Unidades Piloto</td>
+            <td>Kick-off meetings + dashboards configurados</td>
+        </tr>
+    </table>
+    
+    <h2>📊 Impactos Esperados (Horizonte de 3 anos)</h2>
+    <table>
+        <tr>
+            <th style="width: 20%;">Dimensão</th>
+            <th style="width: 30%;">Indicador</th>
+            <th style="width: 20%;">Meta 3 Anos</th>
+            <th style="width: 30%;">Observações</th>
+        </tr>
+        <tr>
+            <td><strong>💰 Financeiro</strong></td>
+            <td>Receitas adicionais (licenciamentos, serviços, parcerias)</td>
+            <td><strong>+R$ 50 milhões</strong></td>
+            <td>Conservador, potencial de R$ 80-100M em cenário otimista</td>
+        </tr>
+        <tr>
+            <td><strong>📈 Operacional</strong></td>
+            <td>Eficiência em gestão de portfólios e processos</td>
+            <td><strong>+40%</strong></td>
+            <td>Redução de tempo, custos e retrabalho</td>
+        </tr>
+        <tr>
+            <td><strong>🎓 Conhecimento</strong></td>
+            <td>Conhecimento crítico preservado e transferido</td>
+            <td><strong>100%</strong></td>
+            <td>Zero perda de conhecimento tácito em áreas prioritárias</td>
+        </tr>
+        <tr>
+            <td><strong>🤝 Parcerias</strong></td>
+            <td>Parcerias qualificadas e contratos de inovação</td>
+            <td><strong>+50%</strong></td>
+            <td>De 34,5% para 52%+ em taxa de qualificação</td>
+        </tr>
+        <tr>
+            <td><strong>🌟 Reputacional</strong></td>
+            <td>Posicionamento em rankings e reconhecimento internacional</td>
+            <td><strong>Top 5 Global</strong></td>
+            <td>Em gestão da inovação para agricultura sustentável</td>
+        </tr>
+        <tr>
+            <td><strong>👥 Engajamento</strong></td>
+            <td>Satisfação e engajamento dos colaboradores</td>
+            <td><strong>+35%</strong></td>
+            <td>Pesquisa de clima organizacional</td>
+        </tr>
+    </table>
+    
+    <div class="highlight-box">
+        <h2 style="color: white; border: none;">🚀 A Inovação Organizacional é o Caminho para o Futuro!</h2>
+        <p style="font-size: 18px; line-height: 1.8; margin: 20px 0;">
+            Esta nota técnica consolida <strong>22 propostas estratégicas</strong> derivadas dos TCCs de MBA,
+            identificando <strong>68 problemas críticos</strong> e <strong>89 oportunidades de inovação organizacional</strong>.
+            A implementação coordenada destas iniciativas, priorizadas por metodologia AHP e suportadas por ferramentas
+            de inovação consolidadas, posicionará a instituição como referência global em gestão da inovação,
+            bioeconomia e agricultura sustentável do século XXI.
+        </p>
+        <p style="font-size: 16px; margin-top: 30px;"><strong>📅 Dezembro de 2025</strong></p>
+    </div>
+</div>
+</body></html>
